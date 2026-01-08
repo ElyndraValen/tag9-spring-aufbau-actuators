@@ -17,7 +17,19 @@
     <name>Modul 3: Custom Metrics</name>
     <description>Eigene Metriken mit Micrometer erfassen</description>
 
+    <properties>
+        <spring-boot-admin.version>3.2.0</spring-boot-admin.version>
+    </properties>
+
     <dependencies>
+        <!-- Spring Boot Admin Client (optional - für Admin UI) -->
+        <dependency>
+            <groupId>de.codecentric</groupId>
+            <artifactId>spring-boot-admin-starter-client</artifactId>
+            <version>${spring-boot-admin.version}</version>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

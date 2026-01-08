@@ -17,7 +17,20 @@
     <name>Modul 1: Actuator Basics</name>
     <description>Grundlegendes Actuator Setup mit Standard Endpoints</description>
 
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <spring-boot-admin.version>3.2.0</spring-boot-admin.version>
+    </properties>
+
     <dependencies>
+        <!-- Spring Boot Admin Client (optional - für Admin UI) -->
+        <dependency>
+            <groupId>de.codecentric</groupId>
+            <artifactId>spring-boot-admin-starter-client</artifactId>
+            <version>${spring-boot-admin.version}</version>
+            <optional>true</optional>
+        </dependency>
+
         <!-- Spring Boot Starter Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -74,5 +87,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

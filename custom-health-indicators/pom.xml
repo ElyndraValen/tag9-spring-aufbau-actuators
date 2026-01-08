@@ -14,7 +14,7 @@
     <artifactId>custom-health-indicators</artifactId>
     <packaging>jar</packaging>
 
-    <n>Modul 2: Custom Health Indicators</n>
+    <name>Modul 2: Custom Health Indicators</name>
     <description>Eigene Health Checks für externe Services</description>
 
     <dependencies>
