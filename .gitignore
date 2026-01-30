@@ -6,3 +6,7 @@
 /prometheus-integration/target/
 /spring-boot-admin-client/target/
 /spring-boot-admin-server/target/
+
+# IDE files
+**/nbactions.xml
+nul

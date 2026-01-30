@@ -1,12 +1,11 @@
 @echo off
-chcp 65001 >nul
-title Spring Boot Admin - Vollständiger Monitoring Stack
+title Spring Boot Admin - Vollstaendiger Monitoring Stack
 
 echo.
-echo ╔══════════════════════════════════════════════════════════════╗
-echo ║   Spring Boot Admin - Vollstaendiger Stack (ohne Docker)     ║
-echo ║                      JavaFleet Training                      ║
-echo ╚══════════════════════════════════════════════════════════════╝
+echo ================================================================
+echo    Spring Boot Admin - Vollstaendiger Stack (ohne Docker)
+echo                       JavaFleet Training
+echo ================================================================
 echo.
 
 :: Prüfe ob Maven installiert ist
@@ -51,18 +50,18 @@ start "Custom Metrics (8082)" cmd /c "cd custom-metrics && mvn spring-boot:run -
 :: Fertig
 :: =============================================================================
 echo.
-echo ╔══════════════════════════════════════════════════════════════╗
-echo ║                Stack wird gestartet!                         ║
-echo ╠══════════════════════════════════════════════════════════════╣
-echo ║                                                              ║
-echo ║  Spring Boot Admin UI:  http://localhost:8888                ║
-echo ║                                                              ║
-echo ║  Registrierte Anwendungen:                                   ║
-echo ║    - Demo Client:       http://localhost:8080                ║
-echo ║    - Actuator Basics:   http://localhost:8081                ║
-echo ║    - Custom Metrics:    http://localhost:8082                ║
-echo ║                                                              ║
-echo ╚══════════════════════════════════════════════════════════════╝
+echo ================================================================
+echo                  Stack wird gestartet!
+echo ================================================================
+echo.
+echo   Spring Boot Admin UI:  http://localhost:8888
+echo.
+echo   Registrierte Anwendungen:
+echo     - Demo Client:       http://localhost:8080
+echo     - Actuator Basics:   http://localhost:8081
+echo     - Custom Metrics:    http://localhost:8082
+echo.
+echo ================================================================
 echo.
 
 timeout /t 25 /nobreak >nul

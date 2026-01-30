@@ -1,10 +1,9 @@
 @echo off
-chcp 65001 >nul
 
 echo.
-echo ╔══════════════════════════════════════════════════════════════╗
-echo ║              Beende alle Spring Boot Anwendungen             ║
-echo ╚══════════════════════════════════════════════════════════════╝
+echo ================================================================
+echo               Beende alle Spring Boot Anwendungen
+echo ================================================================
 echo.
 
 echo [INFO] Suche Java-Prozesse auf Ports 8080, 8081, 8082, 8888...

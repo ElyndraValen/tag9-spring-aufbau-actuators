@@ -1,12 +1,11 @@
 @echo off
-chcp 65001 >nul
 title Spring Boot Admin - Monitoring Stack
 
 echo.
-echo ╔══════════════════════════════════════════════════════════════╗
-echo ║     Spring Boot Admin - Monitoring Stack (ohne Docker)       ║
-echo ║                      JavaFleet Training                      ║
-echo ╚══════════════════════════════════════════════════════════════╝
+echo ================================================================
+echo      Spring Boot Admin - Monitoring Stack (ohne Docker)
+echo                       JavaFleet Training
+echo ================================================================
 echo.
 
 :: Prüfe ob Maven installiert ist
@@ -47,19 +46,19 @@ start "Demo Client (8080)" cmd /c "cd spring-boot-admin-client && mvn spring-boo
 :: Fertig
 :: =============================================================================
 echo.
-echo ╔══════════════════════════════════════════════════════════════╗
-echo ║                    Stack wird gestartet!                     ║
-echo ╠══════════════════════════════════════════════════════════════╣
-echo ║                                                              ║
-echo ║  Spring Boot Admin UI:  http://localhost:8888                ║
-echo ║  Demo Client App:       http://localhost:8080                ║
-echo ║                                                              ║
-echo ║  Warte ca. 30 Sekunden bis alles bereit ist.                 ║
-echo ║                                                              ║
-echo ╠══════════════════════════════════════════════════════════════╣
-echo ║  Zum Beenden: Schliesse die beiden CMD-Fenster               ║
-echo ║               oder druecke Ctrl+C in jedem Fenster           ║
-echo ╚══════════════════════════════════════════════════════════════╝
+echo ================================================================
+echo                     Stack wird gestartet!
+echo ================================================================
+echo.
+echo   Spring Boot Admin UI:  http://localhost:8888
+echo   Demo Client App:       http://localhost:8080
+echo.
+echo   Warte ca. 30 Sekunden bis alles bereit ist.
+echo.
+echo ----------------------------------------------------------------
+echo   Zum Beenden: Schliesse die beiden CMD-Fenster
+echo                oder druecke Ctrl+C in jedem Fenster
+echo ================================================================
 echo.
 
 :: Browser öffnen nach kurzer Wartezeit
