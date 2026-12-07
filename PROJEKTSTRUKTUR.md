@@ -1,7 +1,7 @@
 # Projektstruktur: Tag 9 Spring Boot Actuator
 
 ```
-tag9-spring-aufbau-actuator/
+tag9-spring-aufbau-actuators-main/      # git clone: tag9-spring-aufbau-actuators
 │
 ├── pom.xml                              # Parent POM für alle Module
 ├── README.md                            # Haupt-Dokumentation

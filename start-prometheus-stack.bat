@@ -41,7 +41,7 @@ timeout /t 10 /nobreak >nul
 :: Spring Boot App starten
 echo.
 echo [3/3] Starte Spring Boot App (Port 8090)...
-start "Spring Boot App (8080)" cmd /c "cd complete-monitoring-stack && mvn spring-boot:run"
+start "Spring Boot App (8090)" cmd /c "cd complete-monitoring-stack && mvn spring-boot:run"
 
 echo.
 echo ================================================================

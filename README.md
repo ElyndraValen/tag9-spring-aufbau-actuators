@@ -18,7 +18,9 @@ Dieses Maven Parent-Projekt enthält alle Beispiele und Übungen aus Tag 9 des S
 
 ## 📦 Module
 
-Dieses Projekt besteht aus 6 Modulen, die aufeinander aufbauen:
+Dieses Projekt besteht aus 8 Modulen: 6 Lern-Modulen, die aufeinander aufbauen, plus Spring Boot Admin (Server + Client, siehe `QUICKSTART-MONITORING.md`).
+
+**Wichtig:** Jedes Modul ist eine eigene Anwendung und wird in seinem Ordner gestartet (`cd <modul>` und `mvn spring-boot:run`). Im Hauptverzeichnis funktioniert `mvn spring-boot:run` nicht - dort liegt nur das Parent-POM. Die Module 1-5 und der Admin-Client nutzen alle Port 8080: immer nur eines davon gleichzeitig starten.
 
 ### 1. actuator-basics
 **Grundlegendes Actuator Setup**
@@ -32,16 +34,13 @@ Dieses Projekt besteht aus 6 Modulen, die aufeinander aufbauen:
 ### 2. custom-health-indicators
 **Custom Health Checks**
 - Email Service Health Indicator
-- External API Health Indicator
 - Composite Health Status
-- Health Check Best Practices
 
 ### 3. custom-metrics
 **Eigene Metriken mit Micrometer**
 - Counter Metriken
 - Timer Metriken für Performance
-- Gauge Metriken
-- Distribution Summary
+- Metriken mit Tags
 
 ### 4. prometheus-integration
 **Prometheus & Grafana Setup**
@@ -61,9 +60,7 @@ Dieses Projekt besteht aus 6 Modulen, die aufeinander aufbauen:
 **Production-Ready Monitoring**
 - Vollständiger Stack mit Docker Compose
 - Prometheus + Grafana + Alertmanager
-- Security Konfiguration
-- Alert Rules
-- Production Best Practices
+- App läuft auf Port 8090 (nicht 8080!)
 
 ## 🚀 Schnellstart
 
@@ -71,14 +68,15 @@ Dieses Projekt besteht aus 6 Modulen, die aufeinander aufbauen:
 
 - Java 17 oder höher
 - Maven 3.8+
-- Docker & Docker Compose (für Module 4-6)
+- Docker & Docker Compose - nur für Prometheus, Grafana und Alertmanager (Modul 6, optional in Modul 4). Alle Spring-Boot-Apps laufen ohne Docker.
 - IDE deiner Wahl (IntelliJ IDEA, Eclipse, VS Code)
 
 ### Alle Module bauen
 
 ```bash
 # In das Hauptverzeichnis wechseln
-cd tag9-spring-aufbau-actuator
+# (GitHub-ZIP: tag9-spring-aufbau-actuators-main, git clone: tag9-spring-aufbau-actuators)
+cd tag9-spring-aufbau-actuators-main
 
 # Alle Module bauen
 mvn clean install
@@ -94,10 +92,10 @@ cd actuator-basics
 mvn spring-boot:run
 ```
 
-### Mit Docker (für Module 4-6)
+### Mit Docker (Modul 6: Prometheus + Grafana + Alertmanager)
 
 ```bash
-# In das Modul mit Docker Support wechseln
+# Die docker-compose.yml liegt im Modul complete-monitoring-stack, nicht im Hauptverzeichnis
 cd complete-monitoring-stack
 
 # Docker Compose starten
@@ -107,7 +105,7 @@ docker-compose up -d
 mvn spring-boot:run
 
 # Services öffnen:
-# App: http://localhost:8080
+# App: http://localhost:8090/actuator
 # Prometheus: http://localhost:9090
 # Grafana: http://localhost:3000 (admin/admin)
 ```
@@ -125,7 +123,7 @@ Arbeite die Module in dieser Reihenfolge durch:
 
 ## 💡 Wichtige Actuator Endpoints
 
-Alle Module stellen folgende Endpoints bereit:
+Alle Module stellen folgende Endpoints bereit (Port 8080 bei den Modulen 1-5, **Port 8090** bei `complete-monitoring-stack`):
 
 ```bash
 # Health Check
@@ -137,7 +135,7 @@ curl http://localhost:8080/actuator/metrics
 # Info Endpoint
 curl http://localhost:8080/actuator/info
 
-# Prometheus Format (Module 4-6)
+# Prometheus Format (Module 3-6)
 curl http://localhost:8080/actuator/prometheus
 
 # Alle verfügbaren Endpoints
@@ -174,13 +172,14 @@ lsof -i :8080
 # Töte Prozess
 kill -9 <PID>
 
-# Oder nutze einen anderen Port in application.properties
-server.port=8081
+# Oder starte auf einem anderen Port
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
 ```
 
 ### Docker Probleme
 
 ```bash
+# Im Ordner complete-monitoring-stack ausführen!
 # Logs anschauen
 docker-compose logs -f
 
@@ -219,7 +218,7 @@ mvn clean install -U
 A: Start mit `actuator-basics`! Die Module bauen aufeinander auf.
 
 **Q: Brauche ich Docker für alle Module?**  
-A: Nein! Module 1-3 laufen ohne Docker. Nur 4-6 brauchen Docker für Prometheus/Grafana.
+A: Nein! Alle Spring-Boot-Apps (auch Modul 4-6 und Spring Boot Admin) starten ohne Docker. Docker brauchst du nur, wenn du Prometheus, Grafana und Alertmanager dazu starten willst (Modul 6, optional Modul 4).
 
 **Q: Kann ich die Module unabhängig voneinander nutzen?**  
 A: Ja! Jedes Modul ist eigenständig lauffähig und hat sein eigenes README.

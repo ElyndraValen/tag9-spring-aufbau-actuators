@@ -15,16 +15,16 @@ echo ""
 
 while true; do
     # Health Endpoint
-    curl -s http://localhost:8080/actuator/health > /dev/null 2>&1
+    curl -s http://localhost:8090/actuator/health > /dev/null 2>&1
 
     # Info Endpoint
-    curl -s http://localhost:8080/actuator/info > /dev/null 2>&1
+    curl -s http://localhost:8090/actuator/info > /dev/null 2>&1
 
     # Metrics Endpoint
-    curl -s http://localhost:8080/actuator/metrics > /dev/null 2>&1
+    curl -s http://localhost:8090/actuator/metrics > /dev/null 2>&1
 
     # Environment Endpoint
-    curl -s http://localhost:8080/actuator/env > /dev/null 2>&1
+    curl -s http://localhost:8090/actuator/env > /dev/null 2>&1
 
     # Feedback
     echo "[$(date +%H:%M:%S)] 4 Requests gesendet..."

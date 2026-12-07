@@ -44,7 +44,7 @@ echo "================================================================"
 echo "                 Stack wird gestartet!"
 echo "================================================================"
 echo ""
-echo "  Spring Boot App:    http://localhost:8080"
+echo "  Spring Boot App:    http://localhost:8090"
 echo "  Prometheus:         http://localhost:9090"
 echo "  Grafana:            http://localhost:3000  (admin/admin)"
 echo "  Alertmanager:       http://localhost:9093"
@@ -57,11 +57,11 @@ echo ""
 # Browser oeffnen (funktioniert auf Linux und Mac)
 sleep 15
 if command -v xdg-open > /dev/null; then
-    xdg-open http://localhost:8080
+    xdg-open http://localhost:8090
     xdg-open http://localhost:9090
     xdg-open http://localhost:3000
 elif command -v open > /dev/null; then
-    open http://localhost:8080
+    open http://localhost:8090
     open http://localhost:9090
     open http://localhost:3000
 fi

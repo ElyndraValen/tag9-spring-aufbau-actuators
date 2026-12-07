@@ -19,13 +19,18 @@ mvn spring-boot:run
 # Bestelling erstellen (erhöht Counter)
 curl -X POST http://localhost:8080/api/orders
 
-# Metrik anschauen
+# Counter anschauen
 curl http://localhost:8080/actuator/metrics/orders.created
+
+# Timer anschauen
+curl http://localhost:8080/actuator/metrics/orders.creation.duration
 ```
+
+Im Prometheus-Format (`/actuator/prometheus`) heißen die beiden Metriken `orders_total` und `orders_creation_duration_seconds` - Prometheus reserviert die Endung `_created`, deshalb wird aus `orders.created` dort `orders_total`.
 
 ## Wichtige Klassen
 
-- `OrderService` - Service mit Counter Metrik
+- `OrderService` - Service mit Counter und Timer Metrik
 - `OrderController` - REST API für Bestellungen
 
 ## Weiter mit Modul 4

@@ -7,13 +7,23 @@
 - Security für Actuator
 - Alert Rules konfigurieren
 
-## Schnellstart (Windows)
+## Was braucht Docker?
+
+- **Ohne Docker:** die Spring Boot App (`mvn spring-boot:run`, Port **8090**) inklusive `/actuator/health`, `/actuator/metrics` und `/actuator/prometheus`.
+- **Mit Docker:** Prometheus, Grafana und Alertmanager (`docker-compose.yml` liegt in diesem Ordner).
+
+## Schnellstart mit Skript
+
+Die Skripte liegen im **Hauptverzeichnis** des Projekts (eine Ebene höher). Windows: `.bat`, Linux/Mac: `.sh`.
 
 ### Alles starten (empfohlen)
 
 ```cmd
+cd ..
 start-prometheus-stack.bat
 ```
+
+Linux/Mac: `cd .. && ./start-prometheus-stack.sh`
 
 Startet automatisch:
 1. Docker Container (Prometheus, Grafana, Alertmanager)
@@ -36,7 +46,7 @@ stop-prometheus-stack.bat
 ## Manueller Start
 
 ```bash
-# 1. Docker Stack starten
+# 1. Docker Stack starten (in diesem Ordner - hier liegt die docker-compose.yml)
 cd complete-monitoring-stack
 docker-compose up -d
 
@@ -104,11 +114,12 @@ Die `docker-compose.yml` ist plattformunabhängig (Windows, Mac, Linux):
 
 1. Datasource prüfen: Settings -> Data Sources -> Prometheus -> Test
 2. Dashboard Zeitbereich anpassen (letzte 5 Minuten)
-3. Traffic generieren mit `generate-traffic.bat`
+3. Traffic generieren mit `generate-traffic.bat` bzw. `./generate-traffic.sh` (im Hauptverzeichnis)
 
 ### Container starten nicht
 
 ```cmd
+REM im Hauptverzeichnis ausführen
 docker-compose -f complete-monitoring-stack\docker-compose.yml logs
 ```
 

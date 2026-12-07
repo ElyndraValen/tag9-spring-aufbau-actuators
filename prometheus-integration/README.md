@@ -23,6 +23,8 @@ Dieser Endpoint liefert alle Metriken im Prometheus-Format!
 
 ## Docker Setup (Optional)
 
+Die App selbst braucht kein Docker. Die beiden Container unten starten Prometheus und Grafana ohne Konfiguration - Prometheus sammelt so noch keine Metriken deiner App ein. Den fertig konfigurierten Stack findest du in Modul 6 (`complete-monitoring-stack`).
+
 ```bash
 # Prometheus starten
 docker run -d -p 9090:9090 --name prometheus prom/prometheus

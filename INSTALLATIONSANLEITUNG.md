@@ -104,6 +104,10 @@ docker run -d -p 3000:3000 --name grafana grafana/grafana
 cd custom-actuator-endpoint
 mvn spring-boot:run
 
+# Ein paar Queries erzeugen
+curl -X POST http://localhost:8080/api/notes
+curl http://localhost:8080/api/notes
+
 # Custom Endpoint testen
 curl http://localhost:8080/actuator/database-queries
 ```
@@ -135,7 +139,7 @@ mvn spring-boot:run
 ```
 
 **Services:**
-- **App**: http://localhost:8080
+- **App**: http://localhost:8090/actuator (Port 8090!)
 - **Prometheus**: http://localhost:9090
 - **Grafana**: http://localhost:3000 (admin/admin)
 - **Alertmanager**: http://localhost:9093
@@ -148,15 +152,15 @@ mvn spring-boot:run
 
 - **Java 17** oder höher
 - **Maven 3.8+**
-- **Docker & Docker Compose** (für Module 4-6)
+- **Docker & Docker Compose** - nur für Prometheus, Grafana, Alertmanager (Modul 6, optional Modul 4); alle Spring-Boot-Apps laufen ohne Docker
 - **IDE** deiner Wahl (IntelliJ IDEA empfohlen)
 
 ### Installation
 
 1. **ZIP entpacken:**
 ```bash
-unzip tag9-spring-aufbau-actuator.zip
-cd tag9-spring-aufbau-actuator
+unzip tag9-spring-aufbau-actuators-main.zip
+cd tag9-spring-aufbau-actuators-main   # bei git clone: tag9-spring-aufbau-actuators
 ```
 
 2. **Alle Module bauen:**
@@ -276,6 +280,7 @@ curl http://localhost:8080/actuator/prometheus
 ### Docker
 
 ```bash
+# Im Ordner complete-monitoring-stack ausführen!
 # Stack starten
 docker-compose up -d
 
@@ -336,7 +341,7 @@ lsof -i :8080
 kill -9 <PID>
 
 # Oder anderen Port nutzen
-mvn spring-boot:run -Dserver.port=8081
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
 ```
 
 ### Maven Build Fehler

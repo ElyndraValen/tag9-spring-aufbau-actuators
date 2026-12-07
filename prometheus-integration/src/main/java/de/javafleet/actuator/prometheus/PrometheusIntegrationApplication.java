@@ -1,4 +1,4 @@
-package de.javafleet.actuator.integration;
+package de.javafleet.actuator.prometheus;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

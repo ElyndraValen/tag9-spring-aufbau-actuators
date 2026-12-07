@@ -5,8 +5,8 @@
 ### 1️⃣ Entpacken
 
 ```bash
-unzip tag9-spring-aufbau-actuator.zip
-cd tag9-spring-aufbau-actuator
+unzip tag9-spring-aufbau-actuators-main.zip
+cd tag9-spring-aufbau-actuators-main   # bei git clone: tag9-spring-aufbau-actuators
 ```
 
 ### 2️⃣ Bauen
@@ -68,7 +68,7 @@ mvn spring-boot:run
 ```
 
 Dann öffne:
-- **App:** http://localhost:8080/actuator
+- **App:** http://localhost:8090/actuator (Port 8090!)
 - **Prometheus:** http://localhost:9090
 - **Grafana:** http://localhost:3000 (admin/admin)
 
@@ -81,7 +81,7 @@ http://localhost:8080/actuator/health
 # Metrics
 http://localhost:8080/actuator/metrics
 
-# Prometheus Format (Module 4-6)
+# Prometheus Format (Module 3-6)
 http://localhost:8080/actuator/prometheus
 
 # Info
@@ -95,13 +95,13 @@ http://localhost:8080/actuator/info
 Strg+C
 
 # Anderen Port nutzen
-mvn spring-boot:run -Dserver.port=8081
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
 
 # Mit mehr Memory
 mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Xmx1024m"
 
 # Docker Stack stoppen
-docker-compose down
+docker-compose down   # im Ordner complete-monitoring-stack
 ```
 
 ## ❓ Probleme?
